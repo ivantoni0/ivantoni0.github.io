@@ -83,9 +83,17 @@ figcaption span {color:var(--muted);font-weight:400}
 #watch:hover {background:#dfefe3}
 .availability {border:1px solid #b7cdbe;padding:.38em .85em;border-radius:2em}
 
+.actions {align-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem clamp(.8rem,1.6vw,1.8rem)}
+.contact {
+  display:inline-flex;gap:.6em;align-items:center;justify-content:center;
+  padding:0 1.15em;min-height:44px;border-radius:2em;
+  background:var(--accent);color:white;font-size:.94rem;font-weight:500;
+}
+.contact span {font-size:1.1rem}
+.contact:hover {background:#18452e}
 .browse {
   border:none;background:none;display:flex;gap:.75rem;align-items:center;
-  justify-self:start;align-self:start;padding:0;min-height:44px;
+  align-self:center;padding:0;min-height:44px;
   color:var(--muted);font-size:.94rem;font-weight:500;
 }
 .browse span {
@@ -126,6 +134,11 @@ dialog video {object-fit:contain}
 .projects .duration {font-variant-numeric:tabular-nums}
 .projects button>span:last-child {font-size:.75rem;color:var(--accent)}
 .projects button:hover strong {color:var(--accent);text-decoration:underline}
+@media(min-width:741px) and (max-width:1130px), (max-width:400px) {
+  .actions {gap:.45rem .8rem}
+  .actions > * {font-size:.84rem;gap:.35rem}
+  .contact {padding-inline:.85em}
+}
 @media(max-width:960px) {
   .hero {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem 4vw}
   .availability {margin-bottom:1.5rem;font-size:.81rem}
@@ -139,7 +152,7 @@ dialog video {object-fit:contain}
   .name {text-align:left}
   .profession {margin:1.1rem 0 0;font-size:clamp(1rem,5.6vw,1.65rem)}
   figure {width:100%}
-  .browse {align-self:center}
+  .actions {align-self:stretch;justify-content:center}
   #watch {font-size:.86rem}
   figcaption {font-size:.8rem}
   .projects strong {font-size:.94rem}
