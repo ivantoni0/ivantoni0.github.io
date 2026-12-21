@@ -16,45 +16,69 @@ reel.addEventListener('ended', () => {
   reel.currentTime = 0;
   watch.hidden = false;
 });
-const assets = {
-  "07": {
+const projects = [
+  {
+    "id": "07",
     "title": "GAME7 Zero G",
     "genre": "Product ad",
     "note": "3D product animation and compositing.",
-    "time": "00:00"
+    "duration": "0:15"
   },
-  "02": {
+  {
+    "id": "02",
     "title": "ObGFirst Navigator",
     "genre": "SaaS demo",
     "note": "Video editing and UI motion.",
-    "time": "00:15"
+    "duration": "0:33"
   },
-  "05": {
+  {
+    "id": "05",
     "title": "Liga MX",
     "genre": "Sports campaign",
     "note": "Sports editing.",
-    "time": "00:48"
+    "duration": "0:53"
   },
-  "01": {
+  {
+    "id": "01",
     "title": "Helmet Shuffle",
     "genre": "Black Friday ad",
     "note": "3D product animation.",
-    "time": "01:41"
+    "duration": "0:18"
   },
-  "qr": {
+  {
+    "id": "qr",
     "title": "Quote Rangers",
     "genre": "Silent excerpt",
     "note": "3D motion study.",
-    "time": "01:59"
+    "duration": "0:04"
   }
+];
+const work = document.querySelector('#work');
+const list = work.querySelector('.projects');
+for (const project of projects) {
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.dataset.play = project.id;
+  row.setAttribute('aria-haspopup', 'dialog');
+  row.innerHTML = `<img src="media/${project.id}.jpg" alt="" loading="lazy">
+    <span><strong>${project.title}</strong><small>${project.note}</small></span>
+    <span class="duration">${project.duration}</span><span aria-hidden="true">▶</span>`;
+  list.append(row);
+}
+document.querySelector('#projects').onclick = () => {
+  reel.pause();
+  work.showModal();
 };
+document.querySelector('#close-work').onclick = () => work.close();
+work.onclick = event => { if (event.target === work) work.close(); };
+
 const dialog=document.querySelector('#player'), video=document.querySelector('#player-video');
 const title=document.querySelector('#player-title'), type=document.querySelector('#player-type'), note=document.querySelector('#player-note');
 let lastControl;
 document.addEventListener('click',event=>{
  const trigger=event.target.closest('[data-play]');
  if(!trigger)return;
- const key=trigger.dataset.play, item=assets[key];
+ const key=trigger.dataset.play, item=projects.find(project => project.id === key);
  if(!item)return;
  reel.pause();
  lastControl=trigger;
@@ -65,27 +89,6 @@ document.addEventListener('click',event=>{
 document.querySelector('#close-player').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();lastControl?.focus()});
-const timeline=['07', '02', '05', '01', 'qr'], clips=[...document.querySelectorAll('[data-clip]')];
-const prev=document.querySelector('#prev'), next=document.querySelector('#next');
-let active=0;
-function select(index,scroll=true){
- active=Math.max(0,Math.min(timeline.length-1,index));
- const key=timeline[active], item=assets[key];
- clips.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===active)));
- document.querySelector('#timecode').textContent=item.time;
- document.querySelector('#clip-title').textContent=item.title;
- document.querySelector('#clip-description').textContent=item.note;
- document.querySelector('#clip-play').dataset.play=key;
- prev.disabled=active===0; next.disabled=active===timeline.length-1;
- if(scroll){
-  const clip=clips[active], track=clip.parentElement, frame=track.getBoundingClientRect(), bounds=clip.getBoundingClientRect();
-  if(bounds.right>frame.right)track.scrollLeft+=bounds.right-frame.right;
-  if(bounds.left<frame.left)track.scrollLeft-=frame.left-bounds.left;
- }
-}
-clips.forEach((e,i)=>e.addEventListener('click',()=>select(i)));
-prev.addEventListener('click',()=>select(active-1)); next.addEventListener('click',()=>select(active+1));
-select(0,false);
 
 const nameButton = document.querySelector('.name');
 const greeting = nameButton.querySelector('.greeting');

@@ -13,11 +13,11 @@
 <meta property="og:image" content="https://ivantoni0.github.io/media/reel.jpg">
 <meta property="og:url" content="https://ivantoni0.github.io/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=focus">
+<script src="site.js?v=focus" defer></script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#projects">Skip to work</a>
 <main id="home">
 <section class="hero wrap" aria-labelledby="headline">
 <div class="identity">
@@ -41,48 +41,18 @@
 </div>
 <figcaption>Showreel <span>0:42</span></figcaption>
 </figure>
-<a class="browse" href="#work">
-<span class="stills" aria-hidden="true">
-<img src="media/07.jpg" alt=""><img src="media/02.jpg" alt=""><img src="media/05.jpg" alt="">
-</span>View selected projects</a>
+<button id="projects" class="browse" type="button" aria-haspopup="dialog" aria-controls="work">
+  Selected projects <span aria-hidden="true">↗</span>
+</button>
 </section>
-
-<section class="section wrap" id="work" aria-labelledby="work-title">
-<div class="section-heading"><div><h2 id="work-title">Selected projects</h2></div></div>
-<div class="cases">
-<article class="case">
-<button class="case-image" type="button" aria-haspopup="dialog" data-play="07" aria-label="Watch GAME7 Zero G"><img src="media/07.jpg" alt="" loading="lazy"><span class="case-play" aria-hidden="true">▶ Watch</span></button>
-<div class="case-copy"><p class="tag">PRODUCT AD</p><h3>GAME7 Zero G</h3><p><strong>My role:</strong> 3D product animation and compositing</p></div>
-</article>
-<article class="case">
-<button class="case-image" type="button" aria-haspopup="dialog" data-play="02" aria-label="Watch ObGFirst Navigator"><img src="media/02.jpg" alt="" loading="lazy"><span class="case-play" aria-hidden="true">▶ Watch</span></button>
-<div class="case-copy"><p class="tag">SAAS DEMO</p><h3>ObGFirst Navigator</h3><p><strong>My role:</strong> Video editing and UI motion</p></div>
-</article>
-<article class="case">
-<button class="case-image" type="button" aria-haspopup="dialog" data-play="05" aria-label="Watch Liga MX"><img src="media/05.jpg" alt="" loading="lazy"><span class="case-play" aria-hidden="true">▶ Watch</span></button>
-<div class="case-copy"><p class="tag">SPORTS CAMPAIGN</p><h3>Liga MX</h3><p><strong>My role:</strong> Sports editing</p></div>
-</article>
-</div>
-</section>
-
-<div class="wrap extras">
-<details id="timeline">
-<summary>Explore all five projects on the timeline</summary>
-<p class="extra-note">Select a clip to see my role and play the video.</p>
-<div class="edit-bay">
-<div class="transport"><span class="sequence">SELECTED_WORK</span><output id="timecode" aria-live="polite">00:00</output><div class="transport-buttons"><button type="button" id="prev" aria-label="Previous clip">‹</button><button type="button" id="next" aria-label="Next clip">›</button></div></div>
-<div class="ruler" aria-hidden="true"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:03</span></div>
-<div class="timeline-scroll" role="group" aria-label="Timeline clips">
-<button type="button" class="clip" data-clip="0" aria-pressed="false"><span>3D PRODUCT</span>GAME7 Zero G</button>
-<button type="button" class="clip" data-clip="1" aria-pressed="false"><span>INTERFACE MOTION</span>ObGFirst Navigator</button>
-<button type="button" class="clip" data-clip="2" aria-pressed="false"><span>SPORTS EDIT</span>Liga MX</button>
-<button type="button" class="clip" data-clip="3" aria-pressed="false"><span>PRODUCT AD</span>Helmet Shuffle</button>
-<button type="button" class="clip" data-clip="4" aria-pressed="false"><span>3D STUDY</span>Quote Rangers</button></div>
-<div class="selection"><div><strong id="clip-title">GAME7 Zero G</strong><p id="clip-description">Product animation and compositing.</p></div><button class="solid" type="button" data-play="07" id="clip-play">Play selected clip</button></div>
-</div>
-</details>
-</div>
 </main>
-<footer class="wrap">Ivan Castellanos <span>Guatemala</span></footer>
+<footer class="wrap"><small>© Ivan Castellanos <span aria-hidden="true">/</span> Guatemala</small></footer>
+<dialog id="work" aria-labelledby="work-title">
+  <div class="dialog-head">
+    <h2 id="work-title">Selected projects</h2>
+    <button type="button" id="close-work" aria-label="Close projects">×</button>
+  </div>
+  <div class="projects"></div>
+</dialog>
 <dialog id="player" aria-labelledby="player-title"><div class="dialog-head"><div><p class="tag" id="player-type"></p><h2 id="player-title"></h2></div><button type="button" id="close-player" aria-label="Close video">×</button></div><video id="player-video" controls playsinline preload="metadata"></video><p id="player-note"></p></dialog>
 </body></html>
