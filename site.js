@@ -92,12 +92,84 @@ dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');
 
 const nameButton = document.querySelector('.name');
 const greeting = nameButton.querySelector('.greeting');
-let hideGreeting;
-nameButton.addEventListener('click', () => {
-  clearTimeout(hideGreeting);
-  greeting.hidden = false;
-  for (const animation of greeting.getAnimations({ subtree: true })) {
-    animation.currentTime = 0;
+// Transparent WebP sheets preserve the rendered alpha on Safari and Chromium.
+const ctx = greeting.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const idle = { frames: 120, columns: 10, src: 'media/idle.webp' };
+const hello = { frames: 75, columns: 5, src: 'media/hello.webp' };
+let current = idle, startTime = 0, lastFrame = -1, request = 0;
+let visible = true, waitingForHello = false;
+
+function loadClip(clip) {
+  if (clip.loading) return;
+  const image = new Image();
+  clip.loading = true;
+  image.onload = () => {
+    clip.image = image;
+    if (clip === hello && waitingForHello) begin(hello);
+    else if (clip === current) syncAvatar();
+  };
+  image.onerror = () => { clip.loading = false; };
+  image.src = clip.src;
+}
+
+function begin(clip) {
+  waitingForHello = false;
+  current = clip;
+  startTime = 0;
+  lastFrame = -1;
+  syncAvatar();
+}
+
+function draw(now) {
+  if (!startTime) startTime = now;
+  const frame = Math.floor((now - startTime) * 30 / 1000);
+  if (current === hello && frame >= hello.frames) {
+    begin(idle);
+    return;
   }
-  hideGreeting = setTimeout(() => { greeting.hidden = true; }, 3200);
+  const i = frame % current.frames;
+  if (i !== lastFrame) {
+    const { width, height } = greeting;
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(current.image, i % current.columns * width,
+      Math.floor(i / current.columns) * height, width, height,
+      0, 0, width, height);
+    greeting.classList.add('ready');
+    lastFrame = i;
+  }
+  request = requestAnimationFrame(draw);
+}
+
+function syncAvatar() {
+  cancelAnimationFrame(request);
+  if (current === idle && motion.matches) {
+    ctx.clearRect(0, 0, greeting.width, greeting.height);
+    greeting.classList.remove('ready');
+    lastFrame = -1;
+    return;
+  }
+  if (!visible || document.hidden || !reel.paused || work.open || dialog.open) return;
+  loadClip(current);
+  if (current.image) request = requestAnimationFrame(draw);
+}
+
+nameButton.addEventListener('click', () => {
+  if (current === hello) return;
+  reel.pause();
+  if (hello.image) begin(hello);
+  else {
+    waitingForHello = true;
+    loadClip(hello);
+  }
 });
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncAvatar();
+}).observe(greeting);
+motion.addEventListener('change', syncAvatar);
+document.addEventListener('visibilitychange', syncAvatar);
+for (const event of ['play', 'pause']) reel.addEventListener(event, syncAvatar);
+for (const panel of [work, dialog]) panel.addEventListener('toggle', syncAvatar);
+syncAvatar();
+if (!motion.matches) loadClip(hello);

@@ -66,35 +66,14 @@ figcaption span {color:var(--muted);font-weight:400}
 .handles::before,.handles::after {bottom:-5px}
 .greeting {
   position:absolute;
-  right:6%;
-  bottom:52%;
-  width:34%;
-  pointer-events:none;
+  right:3%;
+  bottom:51%;
+  width:39%;
+  height:auto;
+  background:url(media/portrait.webp) center/contain no-repeat;
 }
-.portrait {width:64%;height:auto}
-.wave {position:absolute;width:32%;height:auto;right:0;bottom:19%;transform-origin:48% 91%}
-@media(prefers-reduced-motion:no-preference){
-  .name {animation:float-name 4.5s ease-in-out infinite}
-  .name:hover {--selection:#186941}
-  .greeting {animation:pop-up 3.2s ease both}
-  .portrait {animation:nod 1.5s ease-in-out alternate infinite}
-  .wave {animation:hello .56s ease-in-out .24s 4}
-}
-@keyframes float-name {
-  0%,100% {transform:translateY(0) rotate(-.35deg)}
-  50% {transform:translateY(-4px) rotate(.35deg)}
-}
-@keyframes pop-up {
-  0%,100% {opacity:0;transform:translateY(25%) scale(.7)}
-  12% {opacity:1;transform:translateY(-4%) scale(1.04)}
-  19%,88% {opacity:1;transform:none}
-}
-@keyframes nod {from {transform:rotate(-4deg)} to {transform:translateY(-4%) rotate(4deg)}}
-@keyframes hello {
-  0%,100% {transform:rotate(0)}
-  25% {transform:rotate(17deg)}
-  75% {transform:rotate(-19deg)}
-}
+.greeting.ready {background:none}
+.name:hover {--selection:#186941}
 .profession {font-size:clamp(1.2rem,2.25vw,2rem);letter-spacing:-.045em;margin:1.4rem 0 0}
 .availability {order:-1;display:flex;align-items:center;gap:.5rem;margin-bottom:2.1rem;font:500 .9rem system-ui;color:#245538}
 .availability i {width:28px;padding:3px;border-radius:20px;background:#328959}
@@ -154,6 +133,7 @@ dialog video {object-fit:contain}
 @media(max-width:740px) {
   .wrap {width:calc(100% - 36px)}
   .hero {display:flex;flex-direction:column;gap:clamp(1.4rem,4svh,2.6rem);padding-block:4rem 1.5rem}
+  .availability {margin-bottom:clamp(2.5rem,10vw,4rem)}
   .identity {align-self:stretch;align-items:center;text-align:center}
   h1 {font-size:min(15vw,5.5rem)}
   .name {text-align:left}
