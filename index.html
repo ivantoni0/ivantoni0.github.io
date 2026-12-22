@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ivan Castellanos, video editor and motion designer. Selected advertising, motion graphics and 3D work.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f0eeea">
 <title>Ivan Castellanos — Video Editor &amp; Motion Designer</title>
 <link rel="icon" href="ic.svg">
 <link rel="canonical" href="https://ivantoni0.github.io/">
@@ -20,20 +19,15 @@
 <meta name="twitter:image" content="https://ivantoni0.github.io/media/share.jpg">
 <meta property="og:url" content="https://ivantoni0.github.io/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=editorial1">
-<script src="site.js?v=editorial1" defer></script>
+<link rel="stylesheet" href="style.css?v=buttons1">
+<script src="site.js?v=buttons1" defer></script>
 </head>
 <body>
-<main class="page">
-<div class="screen">
-<video id="reel" aria-label="Showreel" width="1920" height="1080" controls playsinline preload="metadata" src="media/reel.mp4" poster="media/reel.jpg"></video>
-</div>
-<div class="work-line">
-<button id="watch" class="link" type="button" hidden>Play showreel</button>
-<a class="link quiet" href="#projects">Selected projects</a>
-</div>
+<a class="skip" href="#projects">Skip to work</a>
+<main id="home">
+<section class="hero wrap" aria-labelledby="headline">
 <div class="identity">
-<h1>
+<h1 id="headline">
   <button class="name" type="button" aria-label="Ivan Castellanos" aria-description="Play greeting">
     <span class="handles" aria-hidden="true"></span>
     Ivan Castellanos
@@ -41,26 +35,28 @@
   </button>
 </h1>
 <p class="profession">Video Editor &amp; Motion Designer</p>
+<span class="availability"><i aria-hidden="true"></i>Available for remote work</span>
 </div>
-<div class="contact">
-<p class="availability">Available for remote work</p>
-<a class="link" href="mailto:ivantonio@dotmail.com">ivantonio@dotmail.com</a>
+<figure>
+<div class="screen">
+<video id="reel" aria-label="Showreel" width="1920" height="1080" controls playsinline preload="metadata" src="media/reel.mp4" poster="media/reel.jpg"></video>
+<button id="watch" class="button" type="button" hidden aria-label="Play showreel, 42 seconds"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg>Play showreel</button>
 </div>
-<footer>© Ivan Castellanos, Guatemala</footer>
+<figcaption>Showreel <span>0:42</span></figcaption>
+</figure>
+<div class="actions">
+<a class="button contact" href="mailto:ivantonio@dotmail.com"><span>Let’s work together</span><span aria-hidden="true">ivantonio@dotmail.com</span></a>
+<button id="projects" class="text-button" type="button" aria-haspopup="dialog" aria-controls="work"><span>Selected projects</span></button>
+</div>
+</section>
 </main>
+<footer class="wrap"><small>© Ivan Castellanos <span aria-hidden="true">/</span> Guatemala</small></footer>
 <dialog id="work" aria-labelledby="work-title">
-  <header>
-    <h2 id="work-title"><a class="link" href="#projects">Selected projects</a></h2>
-    <a class="link" href="#" id="close-work">Close</a>
-  </header>
-  <ul class="strip"></ul>
-  <section class="viewer" aria-labelledby="player-title" hidden>
-    <div class="frame"><video id="player" controls playsinline preload="metadata"></video></div>
-    <div class="caption">
-      <h3 id="player-title" tabindex="-1"></h3>
-      <p id="player-note"></p>
-      <a class="link quiet" id="next">Next project</a>
-    </div>
-  </section>
+  <div class="dialog-head">
+    <h2 id="work-title">Selected projects</h2>
+    <button type="button" id="close-work" class="text-button" aria-label="Close projects"><span>Close</span></button>
+  </div>
+  <div class="projects"></div>
 </dialog>
+<dialog id="player" aria-labelledby="player-title"><div class="dialog-head"><div><p class="tag" id="player-type"></p><h2 id="player-title"></h2></div><button type="button" id="close-player" class="text-button" aria-label="Close video"><span>Close</span></button></div><video id="player-video" controls playsinline preload="metadata"></video><p id="player-note"></p></dialog>
 </body></html>

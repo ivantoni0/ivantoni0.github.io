@@ -1,223 +1,179 @@
-/* Only fetched where Helvetica Neue is not installed. */
-@font-face {
-  font-family:"Inter Tight";
-  src:url(inter-tight.woff2) format("woff2");
-  font-weight:100 900;
-  font-display:swap;
-}
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.58 system-ui,sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+img{display:block;max-width:100%}
+.skip{position:fixed;top:8px;left:12px;z-index:4;transform:translateY(-150%);padding:.6rem 1rem;background:var(--accent);color:var(--bg)}
+.skip:focus{transform:none}
+h1,h2,h3{margin:0;line-height:1.08}
 :root {
-  --paper:#edebe7; /* sampled from the showreel, so its frames sit directly on the page */
-  --ink:#141712;
-  --muted:#5b5f58;
-  --hairline:#14171240;
-  --green:#246244;
-
-  --large:clamp(1.25rem,1.05rem + .5vw,1.5rem);
-  --small:.9375rem;
-  --tiny:.75rem;
-
-  --margin:clamp(1.25rem,2.6vw,2.5rem);
-  --ease:cubic-bezier(.2,.7,.1,1);
+  --bg:#f4f5f1;
+  --text:#141712;
+  --muted:#525a54;
+  --line:#c9cec7;
+  --accent:#246244;
+  --paper:#fff;
+  --lift:#eff2ec;
   color-scheme:light;
 }
-.apple {--paper:#f0eeea} /* macOS and iOS draw video slightly lighter than the same CSS colour */
 
-*,*::before,*::after {box-sizing:border-box}
-html {background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body {
-  margin:0;
-  color:var(--ink);
-  font:400 var(--small)/1.35 "Helvetica Neue","Inter Tight",Arial,sans-serif;
-  letter-spacing:-.01em;
-  -webkit-font-smoothing:antialiased;
+body {font-family:"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.wrap {width:min(95%,1760px);margin-inline:auto}
+main {flex:1;display:grid;align-items:center}
+.hero {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) min(30vw,34rem);
+ grid-template-rows:auto auto;
+ column-gap:clamp(2rem,3.4vw,4rem);
+ row-gap:clamp(1.5rem,3vw,3rem);
+ padding-block:clamp(3rem,8svh,7rem) clamp(2rem,5svh,5rem);
 }
-body:has(dialog[open]) {overflow:hidden}
-h1,h2,h3,p,ul {margin:0;padding:0;font:inherit;letter-spacing:inherit}
-ul {list-style:none}
-button {padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
-a {color:inherit;text-decoration:none}
-a,button {-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-video,img {display:block}
-[hidden] {display:none!important}
-:focus-visible {outline:2px solid var(--green);outline-offset:5px}
-
-/* One rule for every action: a hairline means it can be pressed. */
-.link {
-  position:relative;
-  padding-bottom:.14em;
-  background:
-    linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,
-    linear-gradient(var(--hairline),var(--hairline)) 0 100%/100% 1px no-repeat;
-  transition:background-size .45s var(--ease),color .2s;
-}
-.link::after {content:"";position:absolute;inset:-.75rem -.5rem} /* 44px touch target */
-.link:focus-visible {background-size:100% 1px,100% 1px}
-.link:active {color:var(--green)}
-.quiet {color:var(--muted)}
-@media(hover:hover) {
-  .link:hover {color:var(--green);background-size:100% 1px,100% 1px}
-}
-
-/* The page: the showreel sets the width, everything else hangs from its two edges. */
-.page {
-  --reel:min(100vw - 2*var(--margin),max((100svh - 13.75rem)/.63,34rem));
-  width:var(--reel);
-  min-height:100vh;
-  min-height:100svh;
-  margin-inline:auto;
-  padding-block:clamp(1.25rem,3svh,2rem) 1.25rem;
-  display:grid;
-  grid-template:auto auto 1fr auto/1fr auto;
-}
-.screen,.work-line,footer {grid-column:1/-1}
-.screen {cursor:pointer}
-.screen.playing {cursor:auto}
-#reel {width:100%;height:auto;aspect-ratio:16/9;background:var(--paper)}
-.work-line {display:flex;justify-content:space-between;padding-top:.85rem}
-
-.identity,.contact {align-self:end}
+.identity {align-self:end;display:flex;flex-direction:column;align-items:start}
+h1 {font-size:min(5.7vw,6.45rem);line-height:.94;letter-spacing:-.055em;font-weight:600}
+figure {grid-area:1/1/3/2;margin:0;align-self:center}
+#reel {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+figcaption {display:flex;justify-content:space-between;font-size:.9rem;font-weight:550}
+figcaption {padding-top:.65rem}
+figcaption span {color:var(--muted);font-weight:400}
 .name {
-  --edge:#398761;
-  --size:calc(var(--reel)*.0725);
+  --selection:#398761;
   position:relative;
   display:block;
-  margin-left:-.135em; /* the I, not the box, lines up with the showreel */
-  padding:0 .07em .04em;
-  border:1px solid var(--edge);
-  font-size:var(--size);
-  font-weight:500;
-  line-height:1;
-  letter-spacing:-.05em;
-  white-space:nowrap;
+  width:min-content;
   text-align:left;
-  touch-action:manipulation;
+  padding:.06em .095em .09em;
+  border:1px solid var(--selection);
+  background:none;
+  color:inherit;
+  letter-spacing:inherit;
 }
-.name::before,.name::after,.handles::before,.handles::after {
+.name:focus-visible {outline-offset:7px}
+.handles::before,.handles::after,.name::before,.name::after {
   content:"";
   position:absolute;
   width:7px;
   height:7px;
-  border:1px solid var(--edge);
-  background:var(--paper);
-  transition:background-color .2s;
+  border:1px solid var(--selection);
+  background:var(--bg);
 }
-.name::before,.handles::before {left:-4px}
-.name::after,.handles::after {right:-4px}
-.name::before,.name::after {top:-4px}
-.handles::before,.handles::after {bottom:-4px}
-.name:active {--edge:var(--green)}
-.name:active::before,.name:active::after,
-.name:active .handles::before,.name:active .handles::after {background:var(--edge)}
-@media(hover:hover) {
-  .name:hover {--edge:var(--green)}
-  .name:hover::before,.name:hover::after,
-  .name:hover .handles::before,.name:hover .handles::after {background:var(--edge)}
-}
-.name:focus-visible {outline-offset:7px}
+.name::before,.handles::before {left:-5px}
+.name::after,.handles::after {right:-5px}
+.name::before,.name::after {top:-5px}
+.handles::before,.handles::after {bottom:-5px}
 .greeting {
   position:absolute;
-  left:calc(100% + .16em);
-  bottom:-.06em;
-  width:1.8em;
+  right:3%;
+  bottom:51%;
+  width:39%;
   height:auto;
   background:url(media/portrait.webp) center/contain no-repeat;
 }
 .greeting.ready {background:none}
-.profession,.contact .link {font-size:var(--large);line-height:1.2;letter-spacing:-.025em}
-.profession {margin-top:.6em}
-.contact {text-align:right}
-.availability {margin-bottom:.35rem;color:var(--green)}
-footer {
-  padding-top:clamp(1rem,2.6svh,1.75rem);
-  color:var(--muted);
-  font-size:var(--tiny);
-  letter-spacing:0;
-  text-align:right;
+.name:hover {--selection:#186941}
+@media(prefers-reduced-motion:no-preference) {
+  .name {animation:float-name 4.5s ease-in-out infinite}
 }
-
-/* Portrait screens: showreel edge to edge on top, name and contact within thumb reach. */
-@media(max-aspect-ratio:1/1) {
-  .page {
-    --reel:calc(100vw - 2*var(--margin));
-    padding-block:0 max(1rem,env(safe-area-inset-bottom));
-    grid-template:auto auto 1fr auto auto/1fr;
-  }
-  .screen {margin-inline:calc(-1*var(--margin))}
-  .identity {padding-top:clamp(2.25rem,7svh,3rem)}
-  .name {
-    --size:calc(var(--reel)*.188);
-    width:min-content;
-    white-space:normal;
-    line-height:.92;
-    padding:.03em .07em .07em;
-  }
-  .greeting {left:auto;right:.1em;bottom:50%;width:1.9em}
-  .contact {margin-top:clamp(1.25rem,4svh,4rem);text-align:left}
-  footer {padding-top:.5rem}
+@keyframes float-name {
+  0%,100% {transform:translateY(0) rotate(-.35deg)}
+  50% {transform:translateY(-4px) rotate(.35deg)}
 }
+.profession {white-space:nowrap;font-size:clamp(1rem,2.1vw,2rem);letter-spacing:-.045em;margin:1.4rem 0 0}
+.availability {order:-1;display:flex;align-items:center;gap:.5rem;margin-bottom:2.1rem;font:500 .9rem system-ui;color:#245538}
+.availability i {width:28px;padding:3px;border-radius:20px;background:#328959}
+.availability i::after {content:"";display:block;margin-left:auto;width:11px;height:11px;background:white;border-radius:50%}
+.screen {position:relative;border-radius:18px;overflow:hidden;background:#111}
+.screen:has(#watch:not([hidden])) {cursor:pointer}
+.availability {border:1px solid #b7cdbe;padding:.38em .85em;border-radius:2em}
 
-/* Projects: all five at once, then one at a time. */
-#work {
-  width:100%;
-  max-width:none;
-  height:100vh;
-  height:100dvh;
-  max-height:none;
-  margin:0;
-  padding:clamp(1.25rem,3svh,2rem) var(--margin) var(--margin);
-  border:0;
-  background:var(--paper);
-  color:inherit;
-  overflow:hidden auto;
+.actions {align-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem clamp(.8rem,1.6vw,1.8rem)}
+/* Buttons: one solid shape, one text style. */
+.button {
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;padding:0 1.5em;border:0;border-radius:2em;
+  font-size:.94rem;font-weight:500;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  transition:background-color .25s,color .25s,transform .25s cubic-bezier(.2,.7,.1,1);
 }
-#work[open] {display:flex;flex-direction:column;animation:appear .25s}
-#work::backdrop {background:none}
-@keyframes appear {from {opacity:0}}
-#work header {display:flex;justify-content:space-between;align-items:baseline}
-#work h2 .link {font-size:var(--large);letter-spacing:-.025em}
-#work h2 .link[aria-current] {background:none;color:inherit;cursor:default}
-
-/* Widths follow each video's ratio, so all five share one height. */
-.strip {display:flex;gap:clamp(.75rem,1.4vw,1.5rem);width:100%;max-width:calc((100dvh - 14rem)*4.4);margin:auto auto auto 0}
-.strip li {flex:var(--ratio) 1 0;min-width:0}
-.strip a {display:block}
-.strip img {width:100%;height:auto;aspect-ratio:var(--ratio);object-fit:cover;margin-bottom:.8rem}
-.strip small {display:block;margin-top:.2rem;font-size:inherit;color:var(--muted)}
-
-.viewer {flex:1;min-height:0;display:grid;grid-template-columns:minmax(16rem,1fr) 2.4fr;gap:var(--margin);padding-top:var(--margin)}
-.frame {container-type:size;order:1;display:flex;justify-content:flex-end;align-items:flex-end}
-#player {width:min(100cqw,100cqh*var(--ratio,1));height:auto;aspect-ratio:var(--ratio,1);background:var(--paper)}
-.caption {align-self:end}
-.caption h3 {font-size:clamp(2rem,4.6vw,4.5rem);font-weight:500;line-height:.96;letter-spacing:-.045em;text-wrap:balance;outline:none}
-.caption p {max-width:24ch;margin:.9em 0 1.6em;font-size:var(--large);line-height:1.25;letter-spacing:-.025em}
-
-@media(max-aspect-ratio:1/1) {
-  .strip {
-    width:auto;
-    max-width:none;
-    margin:auto calc(-1*var(--margin));
-    padding-inline:var(--margin);
-    align-items:flex-end;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scroll-padding-inline:var(--margin);
-    scrollbar-width:none;
-  }
-  .strip::-webkit-scrollbar {display:none}
-  .strip li {flex:none;width:min(80vw,58dvh*var(--ratio));scroll-snap-align:start}
-  .viewer {display:flex;flex-direction:column;gap:1.25rem;padding-top:1.25rem}
-  .frame {order:0;flex:1;justify-content:flex-start;align-items:flex-start}
-  .caption {align-self:stretch;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.4rem 1rem}
-  .caption h3 {font-size:1.75rem}
-  .caption p {grid-area:2/1/3/3;max-width:none;margin:0;font-size:var(--small);letter-spacing:-.01em;color:var(--muted)}
+.button:active {transform:scale(.97)}
+.contact {display:inline-grid;background:var(--accent);color:#fff;overflow:hidden}
+.contact span {grid-area:1/1;text-align:center;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.contact span:last-child {transform:translateY(34px)}
+#watch {position:absolute;inset:0;margin:auto;width:max-content;gap:.75em;background:#fafaf5;color:#182219}
+#watch[hidden] {display:none}
+#watch svg {width:10px;height:12px;fill:currentColor}
+.text-button {
+  display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;
+  color:var(--text);font-size:.94rem;font-weight:500;letter-spacing:-.01em;
 }
+.text-button span {
+  padding-block:.25em;
+  background:
+    linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat,
+    linear-gradient(#14171238,#14171238) 0 100%/100% 1px no-repeat;
+  transition:background-size .45s cubic-bezier(.2,.7,.1,1),color .25s;
+}
+.text-button:active span {color:var(--accent)}
+.contact:focus-visible span:first-child {transform:translateY(-34px)}
+.contact:focus-visible span:last-child {transform:none}
+@media(hover:hover) {
+  .contact:hover {background:#18452e}
+  .contact:hover span:first-child {transform:translateY(-34px)}
+  .contact:hover span:last-child {transform:none}
+  #watch:hover,.screen:hover #watch {background:var(--accent);color:#fff}
+  .text-button:hover span {color:var(--accent);background-size:100% 1px,100% 1px}
+}
+footer {padding:1rem 0 1.4rem;text-align:right;color:var(--muted)}
+footer small {font-size:.72rem;letter-spacing:.025em}
+footer span {margin:0 .55em;color:#89948b}
+body:has(dialog[open]) {overflow:hidden}
+.tag,#player-note {font-size:.88rem;color:var(--muted);margin:.5rem 0}
+dialog{width:min(calc(100% - 24px),535px);max-height:calc(100dvh - 24px);padding:1rem;margin:auto;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--paper);overflow:auto}
+dialog::backdrop{background:#080a0de8}dialog video{display:block;margin:.75rem auto 0;width:auto;max-width:100%;height:min(60dvh,560px);background:#090a0d;aspect-ratio:9/16}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:.7rem}.dialog-head h2{margin-top:.3rem;font-size:1.45rem}.dialog-head button{flex:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+dialog.wide {width:min(calc(100% - 24px),960px)}
+dialog.wide video {width:100%;height:auto;max-height:60dvh;aspect-ratio:16/9}
+dialog video {object-fit:contain}
 
-/* The still you press grows into the video. */
-::view-transition-old(root),::view-transition-new(root) {animation-duration:.25s}
-::view-transition-group(work) {animation-duration:.5s;animation-timing-function:var(--ease)}
-::view-transition-old(work),::view-transition-new(work) {height:100%;animation-duration:.25s}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {transition:none!important;animation:none!important}
+#work {width:min(calc(100% - 28px),590px);padding:clamp(1rem,3vw,2rem);border:none;border-radius:18px;background:var(--bg)}
+#work::backdrop {background:#121b1666;backdrop-filter:blur(8px)}
+#work .dialog-head {align-items:center;margin-bottom:1.25rem}
+#work h2 {font-weight:550;letter-spacing:-.04em;margin:0}
+.projects button {
+  display:grid;grid-template-columns:18% 1fr auto;align-items:center;
+  width:100%;padding:.85rem 0;gap:clamp(.5rem,1.5vw,1rem);border:0;
+  border-top:1px solid var(--line);background:none;text-align:left;color:var(--text)
+}
+.projects img {width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:6px}
+.projects strong {display:block;letter-spacing:-.025em;font-size:1.06rem;line-height:1.2}
+.projects small,.projects .duration {display:block;font-size:.82rem;line-height:1.4;color:var(--muted)}
+.projects small {margin-top:.22rem}
+.projects .duration {font-variant-numeric:tabular-nums}
+.projects strong {transition:color .25s}
+.projects button:hover strong {color:var(--accent)}
+@media(min-width:741px) and (max-width:1130px), (max-width:400px) {
+  .actions {gap:.3rem 1.1rem}
+  .actions .button,.actions .text-button {font-size:.88rem}
+  .actions .button {padding-inline:1.2em}
+}
+@media(max-width:960px) {
+  .hero {gap:1.25rem 3.4vw}
+  .availability {margin-bottom:1.5rem;font-size:.81rem}
+}
+@media(max-width:740px), (max-width:1000px) and (orientation:portrait) {
+  .wrap {width:calc(100% - 28px)}
+  .hero {display:flex;flex-direction:column;gap:clamp(1.4rem,4svh,2.6rem);padding-block:4rem 1.5rem}
+  .availability {margin-bottom:clamp(2.5rem,10vw,4rem)}
+  .identity {align-self:stretch;align-items:center;text-align:center}
+  h1 {font-size:min(15vw,5.5rem)}
+  .name {text-align:left}
+  .profession {margin:1.1rem 0 0;font-size:clamp(1rem,5.6vw,1.65rem)}
+  figure {width:100%}
+  .actions {align-self:stretch;justify-content:center}
+  figcaption {font-size:.8rem}
+  .projects strong {font-size:.94rem}
+  .projects small {font-size:.76rem}
+  footer {padding-bottom:max(1.15rem,env(safe-area-inset-bottom))}
 }
