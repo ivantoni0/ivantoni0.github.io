@@ -156,18 +156,12 @@ function syncAvatar() {
   if (current.image) request = requestAnimationFrame(draw);
 }
 
-// One greeting on arrival turns the availability line on, and it stays.
-// Later presses wave again and flick the switch.
+// One greeting on arrival turns the availability line on, and it stays put.
+// Later presses only wave.
 let greeted = false;
 function showAvailable() {
   greeted = true;
-  if (nameButton.classList.contains('available')) {
-    nameButton.classList.remove('again');
-    void nameButton.offsetWidth; // restart the switch
-    nameButton.classList.add('again');
-  } else {
-    nameButton.classList.add('available');
-  }
+  nameButton.classList.add('available');
 }
 
 function wave() {
