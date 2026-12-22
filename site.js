@@ -156,25 +156,43 @@ function syncAvatar() {
   if (current.image) request = requestAnimationFrame(draw);
 }
 
-let quiet;
-function sayAvailable() {
-  clearTimeout(quiet);
-  nameButton.classList.remove('hello');
-  void nameButton.offsetWidth; // restart the animation
-  nameButton.classList.add('hello');
-  quiet = setTimeout(() => nameButton.classList.remove('hello'), 4400);
+// One greeting on arrival turns the availability line on, and it stays.
+// Later presses wave again and flick the switch.
+let greeted = false;
+function showAvailable() {
+  greeted = true;
+  if (nameButton.classList.contains('available')) {
+    nameButton.classList.remove('again');
+    void nameButton.offsetWidth; // restart the switch
+    nameButton.classList.add('again');
+  } else {
+    nameButton.classList.add('available');
+  }
 }
 
-nameButton.addEventListener('click', () => {
-  if (current === hello || waitingForHello) return;
-  sayAvailable();
-  reel.pause();
+function wave() {
   if (hello.image) begin(hello);
   else {
     waitingForHello = true;
     loadClip(hello);
   }
+}
+
+nameButton.addEventListener('click', () => {
+  if (current === hello || waitingForHello) return;
+  reel.pause();
+  showAvailable();
+  wave();
 });
+
+async function greetOnArrival() {
+  if (motion.matches) return showAvailable();
+  await new Promise(resolve => setTimeout(resolve, 900));
+  if (document.hidden) await new Promise(resolve => document.addEventListener('visibilitychange', resolve, { once: true }));
+  if (greeted) return;
+  showAvailable();
+  if (reel.paused && !work.open && !dialog.open) wave();
+}
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   syncAvatar();
@@ -185,3 +203,4 @@ for (const event of ['play', 'pause']) reel.addEventListener(event, syncAvatar);
 for (const panel of [work, dialog]) panel.addEventListener('toggle', syncAvatar);
 syncAvatar();
 if (!motion.matches) loadClip(hello);
+greetOnArrival();
