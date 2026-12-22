@@ -156,8 +156,18 @@ function syncAvatar() {
   if (current.image) request = requestAnimationFrame(draw);
 }
 
+let quiet;
+function sayAvailable() {
+  clearTimeout(quiet);
+  nameButton.classList.remove('hello');
+  void nameButton.offsetWidth; // restart the animation
+  nameButton.classList.add('hello');
+  quiet = setTimeout(() => nameButton.classList.remove('hello'), 4400);
+}
+
 nameButton.addEventListener('click', () => {
-  if (current === hello) return;
+  if (current === hello || waitingForHello) return;
+  sayAvailable();
   reel.pause();
   if (hello.image) begin(hello);
   else {

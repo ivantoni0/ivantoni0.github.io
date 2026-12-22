@@ -36,9 +36,6 @@ main {flex:1;display:grid;align-items:center}
 h1 {font-size:min(5.7vw,6.45rem);line-height:.94;letter-spacing:-.055em;font-weight:600}
 figure {grid-area:1/1/3/2;margin:0;align-self:center}
 #reel {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
-figcaption {display:flex;justify-content:space-between;font-size:.9rem;font-weight:550}
-figcaption {padding-top:.65rem}
-figcaption span {color:var(--muted);font-weight:400}
 .name {
   --selection:#398761;
   position:relative;
@@ -82,14 +79,32 @@ figcaption span {color:var(--muted);font-weight:400}
   50% {transform:translateY(-4px) rotate(.35deg)}
 }
 .profession {white-space:nowrap;font-size:clamp(1rem,2.1vw,2rem);letter-spacing:-.045em;margin:1.4rem 0 0}
-.availability {order:-1;display:flex;align-items:center;gap:.5rem;margin-bottom:2.1rem;font:500 .9rem system-ui;color:#245538}
-.availability i {width:28px;padding:3px;border-radius:20px;background:#328959}
-.availability i::after {content:"";display:block;margin-left:auto;width:11px;height:11px;background:white;border-radius:50%}
+.sr-only {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Hidden until the character is pressed: the switch turns on and the line reads out. */
+.availability {
+  position:absolute;left:-1px;bottom:calc(100% + 14px);
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1rem;font-weight:500;letter-spacing:-.015em;line-height:1.3;white-space:nowrap;color:#245538;
+  visibility:hidden;
+}
+.availability i {position:relative;flex:none;width:30px;height:18px;border-radius:9px;background:#328959;transform-origin:0 100%}
+.availability i::after {content:"";position:absolute;top:3px;left:15px;width:12px;height:12px;border-radius:50%;background:#fff}
+.name.hello .availability {visibility:visible}
+@media(prefers-reduced-motion:no-preference) {
+  .name.hello .availability {animation:say-out .3s ease-in 4s forwards}
+  .name.hello .availability i {animation:say-pop .45s cubic-bezier(.3,1.5,.5,1) both,say-green .25s .55s both}
+  .name.hello .availability i::after {animation:say-switch .4s cubic-bezier(.3,1.5,.5,1) .5s both}
+  .name.hello .availability span {animation:say-line .6s cubic-bezier(.2,.7,.1,1) .7s both}
+}
+@keyframes say-pop {from {transform:translateY(14px) scale(0)}}
+@keyframes say-green {from {background:#b9c0b8}}
+@keyframes say-switch {from {left:3px}}
+@keyframes say-line {from {clip-path:inset(-10% 100% -10% 0);transform:translateX(-8px)} to {clip-path:inset(-10% -5% -10% 0)}}
+@keyframes say-out {to {opacity:0;transform:translateY(6px)}}
 .screen {position:relative;border-radius:18px;overflow:hidden;background:#111}
 .screen:has(#watch:not([hidden])) {cursor:pointer}
-.availability {border:1px solid #b7cdbe;padding:.38em .85em;border-radius:2em}
 
-.actions {align-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem clamp(.8rem,1.6vw,1.8rem)}
+.actions {align-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 /* Buttons: one solid shape, one text style. */
 .button {
   display:inline-flex;align-items:center;justify-content:center;
@@ -98,9 +113,6 @@ figcaption span {color:var(--muted);font-weight:400}
   transition:background-color .25s,color .25s,transform .25s cubic-bezier(.2,.7,.1,1);
 }
 .button:active {transform:scale(.97)}
-.contact {display:inline-grid;background:var(--accent);color:#fff;overflow:hidden}
-.contact span {grid-area:1/1;text-align:center;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
-.contact span:last-child {transform:translateY(34px)}
 #watch {position:absolute;inset:0;margin:auto;width:max-content;gap:.75em;background:#fafaf5;color:#182219}
 #watch[hidden] {display:none}
 #watch svg {width:10px;height:12px;fill:currentColor}
@@ -116,14 +128,17 @@ figcaption span {color:var(--muted);font-weight:400}
   transition:background-size .45s cubic-bezier(.2,.7,.1,1),color .25s;
 }
 .text-button:active span {color:var(--accent)}
-.contact:focus-visible span:first-child {transform:translateY(-34px)}
-.contact:focus-visible span:last-child {transform:none}
 @media(hover:hover) {
-  .contact:hover {background:#18452e}
-  .contact:hover span:first-child {transform:translateY(-34px)}
-  .contact:hover span:last-child {transform:none}
   #watch:hover,.screen:hover #watch {background:var(--accent);color:#fff}
   .text-button:hover span {color:var(--accent);background-size:100% 1px,100% 1px}
+}
+/* A matched pair: green for contact, pale for projects. */
+.action {display:inline-flex;align-items:center;justify-content:center;height:48px;min-width:9.4rem;padding:0 1.4rem;border:0;border-radius:12px;color:var(--text);font-size:1rem;font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap;background:#dfe5dc;transition:background-color .25s,color .25s,transform .2s}
+a.action {background:var(--accent);color:#fff}
+.action:active {transform:scale(.97)}
+@media(hover:hover) {
+  .action:hover {background:#ccd7ca}
+  a.action:hover {background:#18452e}
 }
 footer {padding:1rem 0 1.4rem;text-align:right;color:var(--muted)}
 footer small {font-size:.72rem;letter-spacing:.025em}
@@ -154,25 +169,21 @@ dialog video {object-fit:contain}
 .projects strong {transition:color .25s}
 .projects button:hover strong {color:var(--accent)}
 @media(min-width:741px) and (max-width:1130px), (max-width:400px) {
-  .actions {gap:.3rem 1.1rem}
-  .actions .button,.actions .text-button {font-size:.88rem}
-  .actions .button {padding-inline:1.2em}
+  .action {min-width:0;padding-inline:1.15rem;font-size:.94rem}
 }
 @media(max-width:960px) {
   .hero {gap:1.25rem 3.4vw}
-  .availability {margin-bottom:1.5rem;font-size:.81rem}
 }
 @media(max-width:740px), (max-width:1000px) and (orientation:portrait) {
   .wrap {width:calc(100% - 28px)}
   .hero {display:flex;flex-direction:column;gap:clamp(1.4rem,4svh,2.6rem);padding-block:4rem 1.5rem}
-  .availability {margin-bottom:clamp(2.5rem,10vw,4rem)}
   .identity {align-self:stretch;align-items:center;text-align:center}
   h1 {font-size:min(15vw,5.5rem)}
   .name {text-align:left}
-  .profession {margin:1.1rem 0 0;font-size:clamp(1rem,5.6vw,1.65rem)}
+  .availability {bottom:calc(100% + 32px)}
+  .profession {margin:1rem 0 0;font-size:clamp(.95rem,4.2vw,1.4rem);letter-spacing:-.03em;color:var(--muted)}
   figure {width:100%}
   .actions {align-self:stretch;justify-content:center}
-  figcaption {font-size:.8rem}
   .projects strong {font-size:.94rem}
   .projects small {font-size:.76rem}
   footer {padding-bottom:max(1.15rem,env(safe-area-inset-bottom))}
